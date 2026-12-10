@@ -10,18 +10,18 @@ Select models in Studio, adjust the camera and effects, then save PNGs or upload
 
 ## Install
 
-You need [Blender](https://www.blender.org/download/) 4.2 or newer and [Node.js](https://nodejs.org) 20 or newer. The installer adds the Studio plugin, backend and [Raven](https://github.com/twistedsignal/raven), then helps you set up a Roblox API key for assets and uploads.
+You need [Blender](https://www.blender.org/download/) 4.2 or newer and [Node.js](https://nodejs.org) 20 or newer. The installer adds the Studio plugin, backend and [Raven](https://github.com/studio-outlaw/raven), then helps you set up a Roblox API key for assets and uploads.
 
 On macOS or Linux, including Vinegar:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/twistedsignal/prism/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/studio-outlaw/prism/main/install.sh | bash
 ```
 
 On Windows, run this in PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/twistedsignal/prism/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/studio-outlaw/prism/main/install.ps1 | iex
 ```
 
 ## Use Prism
@@ -100,13 +100,13 @@ Prism prompts you when a new release is available. If the release changes the pl
 To uninstall on macOS or Linux:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/twistedsignal/prism/main/install.sh | bash -s -- --uninstall
+curl -fsSL https://raw.githubusercontent.com/studio-outlaw/prism/main/install.sh | bash -s -- --uninstall
 ```
 
 To uninstall on Windows:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/twistedsignal/prism/main/install.ps1))) -Uninstall
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/studio-outlaw/prism/main/install.ps1))) -Uninstall
 ```
 
 Uninstalling removes the plugin, backend and cache. It keeps your settings, presets and Raven installation.

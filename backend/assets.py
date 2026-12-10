@@ -28,7 +28,7 @@ DECODED_CACHE_BYTES = 16 * 1024 * 1024
 MESH_DECODER_VERSION = 3
 # Keep in sync with install.sh and install.ps1 (tests/test_installers.py checks this).
 RAVEN_VERSION = "0.3.0"
-RAVEN_ARCHIVE = f"https://github.com/twistedsignal/raven/archive/refs/tags/v{RAVEN_VERSION}.tar.gz"
+RAVEN_ARCHIVE = f"https://github.com/studio-outlaw/raven/archive/refs/tags/v{RAVEN_VERSION}.tar.gz"
 CMD_METACHARACTERS = re.compile(r'([()\][%!^"`<>&|;, *?])')
 IMAGE_PROPERTIES = (
     "Texture",

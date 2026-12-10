@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Prism installer for macOS and Linux.
 #
-#   curl -fsSL https://raw.githubusercontent.com/twistedsignal/prism/main/install.sh | bash
-#   curl -fsSL https://raw.githubusercontent.com/twistedsignal/prism/main/install.sh | bash -s -- --uninstall
+#   curl -fsSL https://raw.githubusercontent.com/studio-outlaw/prism/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/studio-outlaw/prism/main/install.sh | bash -s -- --uninstall
 #
 # Environment overrides:
 #   PRISM_VERSION   install this version instead of the latest release (e.g. 1.0.0)
@@ -13,10 +13,10 @@
 set -euo pipefail
 
 main() {
-	local repo="twistedsignal/prism"
+	local repo="studio-outlaw/prism"
 	local credentials_url="https://create.roblox.com/dashboard/credentials?activeTab=ApiKeysTab"
 	local raven_version="0.3.0"
-	local raven_tarball="https://github.com/twistedsignal/raven/archive/refs/tags/v$raven_version.tar.gz"
+	local raven_tarball="https://github.com/studio-outlaw/raven/archive/refs/tags/v$raven_version.tar.gz"
 	local port=47821
 
 	if [[ -t 1 ]]; then

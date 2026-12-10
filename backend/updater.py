@@ -19,7 +19,7 @@ from pathlib import Path
 import config
 import installation
 
-REPO = "twistedsignal/prism"
+REPO = "studio-outlaw/prism"
 LATEST_URL = f"https://api.github.com/repos/{REPO}/releases/latest"
 DOWNLOAD_URL = f"https://github.com/{REPO}/releases/download/v{{version}}/{{asset}}"
 CHECK_INTERVAL = 60 * 60

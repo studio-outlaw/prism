@@ -1,9 +1,9 @@
 # Prism installer for Windows.
 #
-#   irm https://raw.githubusercontent.com/twistedsignal/prism/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/studio-outlaw/prism/main/install.ps1 | iex
 #
 # To uninstall:
-#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/twistedsignal/prism/main/install.ps1))) -Uninstall
+#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/studio-outlaw/prism/main/install.ps1))) -Uninstall
 #
 # Environment overrides:
 #   PRISM_VERSION      install this version instead of the latest release (e.g. 1.0.0)
@@ -19,10 +19,10 @@ $ProgressPreference = "SilentlyContinue"
 function Invoke-PrismInstaller {
 	param([bool]$Remove)
 
-	$repo = "twistedsignal/prism"
+	$repo = "studio-outlaw/prism"
 	$credentialsUrl = "https://create.roblox.com/dashboard/credentials?activeTab=ApiKeysTab"
 	$ravenVersion = "0.3.0"
-	$ravenTarball = "https://github.com/twistedsignal/raven/archive/refs/tags/v$ravenVersion.tar.gz"
+	$ravenTarball = "https://github.com/studio-outlaw/raven/archive/refs/tags/v$ravenVersion.tar.gz"
 	$port = 47821
 	$installDir = Join-Path $env:LOCALAPPDATA "Prism"
 	$pluginsDir = if ($env:PRISM_PLUGINS_DIR) { $env:PRISM_PLUGINS_DIR } else { Join-Path $env:LOCALAPPDATA "Roblox\Plugins" }
