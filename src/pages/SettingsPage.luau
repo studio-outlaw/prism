@@ -26,7 +26,7 @@ export type Props = {
 		setPort: (number) -> (),
 		resetPort: () -> (),
 		connected: () -> boolean,
-		httpBlocked: () -> boolean,
+		httpBlockReason: () -> ("privateAddress" | "permission")?,
 		lastError: () -> string?,
 		blender: () -> string?,
 		version: () -> string?,
@@ -151,27 +151,32 @@ const function ConnectionHelp(bridge: any, reconnect: () -> (), layoutOrder: num
 				new("UIListLayout")({ SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 6) }),
 
 				at(1, paragraph(function()
-					return if bridge.httpBlocked()
-						then "Studio blocked Prism's HTTP access"
-						else `Prism can't reach its backend on 127.0.0.1:{bridge.port()}`
+					return if bridge.httpBlockReason() == "privateAddress"
+						then "Studio rejected Prism's local backend address"
+						elseif bridge.httpBlockReason() then "Studio blocked Prism's HTTP access"
+						else `Prism can't reach its backend on localhost:{bridge.port()}`
 				end, Theme.TEXT, true)),
 				at(2, paragraph(function()
-					if bridge.httpBlocked() then
-						return "Open Plugins → Manage Plugins, find Prism and allow 127.0.0.1. Then click Reconnect."
+					if bridge.httpBlockReason() == "privateAddress" then
+						return "Studio rejected the local request before it reached the backend. Restart Studio and reconnect. "
+							.. "If this continues, report the error with your Studio version."
+					end
+					if bridge.httpBlockReason() then
+						return "Open Plugins → Manage Plugins, find Prism and allow localhost. Then click Reconnect."
 					end
 					return "Render settings, previews and uploads need the backend, a small program on your computer "
 						.. "that runs Blender. It starts at login, but Studio can't start it for you. "
 						.. "Run this in a terminal to start it and see why it failed:"
 				end, Theme.MUTED)),
 				vide.show(function()
-					return not bridge.httpBlocked()
+					return not bridge.httpBlockReason()
 				end, function()
 					return at(3, copyable(function()
 						return help.command
 					end))
 				end),
 				vide.show(function()
-					return not bridge.httpBlocked()
+					return not bridge.httpBlockReason()
 				end, function()
 					return at(4, paragraph(function()
 						return `If prism isn't found or the backend stops again, run the installer again. `
@@ -240,9 +245,11 @@ const function SettingsPage(props: Props): ScrollingFrame
 			if props.bridge.connected() then
 				store.reload()
 				store.setNotice("Connected to the Prism backend.", "success")
-			elseif props.bridge.httpBlocked() then
+			elseif props.bridge.httpBlockReason() == "privateAddress" then
+				store.setNotice("Studio rejected Prism's local backend address. Restart Studio and reconnect.", "error")
+			elseif props.bridge.httpBlockReason() then
 				store.setNotice(
-					"Studio blocked Prism's HTTP access. Allow 127.0.0.1 for Prism under Plugins → Manage Plugins.",
+					"Studio blocked Prism's HTTP access. Allow localhost for Prism under Plugins → Manage Plugins.",
 					"error"
 				)
 			else

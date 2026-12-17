@@ -61,6 +61,7 @@ local http = {
     JSONEncode = function(_, value) return serde.encode("json", value) end,
     JSONDecode = function(_, value) return serde.decode("json", value) end,
     RequestAsync = function(_, options)
+        assert(options.Url:match("^http://localhost:49999/agent/v1/"))
         assert(options.Headers["X-Prism"] == "1")
         local body = serde.decode("json", options.Body)
         local response

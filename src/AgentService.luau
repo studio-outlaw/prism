@@ -16,7 +16,7 @@ const function create(plugin: Plugin): () -> ()
 		const port = tonumber(plugin:GetSetting("PrismPort")) or 47821
 		const ok, response = pcall(function()
 			return HttpService:RequestAsync({
-				Url = `http://127.0.0.1:{port}/agent/v1{path}`,
+				Url = `http://localhost:{port}/agent/v1{path}`,
 				Method = method,
 				Headers = { ["X-Prism"] = "1", ["Content-Type"] = "application/json" },
 				Body = if body then HttpService:JSONEncode(body) else nil,

@@ -18,7 +18,7 @@ export type Bridge = {
 	port: (number?) -> number,
 	connected: () -> boolean,
 	lastError: () -> string?,
-	httpBlocked: () -> boolean,
+	httpBlockReason: () -> ("privateAddress" | "permission")?,
 	blender: () -> string?,
 	version: () -> string?,
 	renderProgress: () -> Types.RenderProgress?,
@@ -30,7 +30,7 @@ export type Bridge = {
 	destroy: () -> (),
 }
 
--- studio's errors when the user denied this plugin http access.
+-- Studio reports address restrictions separately from plugin permissions.
 const BLOCKED_PATTERNS = { "permission", "not allowed", "denied", "not enabled" }
 
 const function create(plugin: Plugin): Bridge
@@ -48,7 +48,7 @@ const function create(plugin: Plugin): Bridge
 
 	const function request(method: string, path: string, body: any?, overridePort: number?): Response
 		const options: { [string]: any } = {
-			Url = `http://127.0.0.1:{overridePort or port()}{path}`,
+			Url = `http://localhost:{overridePort or port()}{path}`,
 			Method = method,
 			Headers = {
 				["X-Prism"] = "1",
@@ -151,14 +151,17 @@ const function create(plugin: Plugin): Bridge
 		port = port,
 		connected = connected,
 		lastError = lastError,
-		httpBlocked = function(): boolean
+		httpBlockReason = function(): ("privateAddress" | "permission")?
 			const message = string.lower(lastError() or "")
+			if string.find(message, "private/reserved ip", 1, true) then
+				return "privateAddress"
+			end
 			for _, pattern in BLOCKED_PATTERNS do
 				if string.find(message, pattern, 1, true) then
-					return true
+					return "permission"
 				end
 			end
-			return false
+			return nil
 		end,
 		blender = blender,
 		version = version,

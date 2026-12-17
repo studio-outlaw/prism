@@ -146,7 +146,7 @@ const function App(props: Props): Frame
 				end,
 				Text = function()
 					if not bridge.connected() then
-						return if bridge.httpBlocked()
+						return if bridge.httpBlockReason()
 							then "HTTP access blocked · Fix"
 							else "Backend offline · Fix"
 					end
